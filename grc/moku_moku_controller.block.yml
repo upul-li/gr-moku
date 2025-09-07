@@ -1,0 +1,85 @@
+id: moku_moku_controller
+label: Moku Controller
+category: '[Moku]'
+
+templates:
+  imports: from gnuradio import moku
+  make: moku.moku_controller(${moku_ip}, ${chnl_freq}, ${chnl_bw}, ${duration}, ${dest_ip}, ${dest_port}, ${stream_id}, ${max_samples})
+
+#  Make one 'parameters' list entry for every parameter you want settable from the GUI.
+#     Keys include:
+#     * id (makes the value accessible as keyname, e.g. in the make entry)
+#     * label (label shown in the GUI)
+#     * dtype (e.g. int, float, complex, byte, short, xxx_vector, ...)
+#     * default
+parameters:
+- id: moku_ip
+  label: Moku IP Address
+  dtype: string
+  default: 192.168.0.106
+- id: chnl_freq
+  label: Channel Frequency (Hz)
+  dtype: float
+  default: 105.9e6
+- id: chnl_bw
+  label: Channel Bandwidth (Hz)
+  dtype: float
+  default: 125e3
+- id: duration
+  label: Duration (s)
+  dtype: int
+  default: 50
+- id: dest_ip
+  label: Destination IP Address
+  dtype: string
+  default: 127.0.0.1
+- id: dest_port
+  label: Destination Port
+  dtype: int
+  default: 1234
+- id: stream_id
+  label: Stream ID
+  dtype: int
+  default: 0
+- id: max_samples
+  label: Max Number of Samples per Packet
+  dtype: int
+  default: 1017
+#- id: ...
+#  label: ...
+#  dtype: ...
+
+#  Make one 'inputs' list entry per input and one 'outputs' list entry per output.
+#  Keys include:
+#      * label (an identifier for the GUI)
+#      * domain (optional - stream or message. Default is stream)
+#      * dtype (e.g. int, float, complex, byte, short, xxx_vector, ...)
+#      * vlen (optional - data stream vector length. Default is 1)
+#      * optional (optional - set to 1 for optional inputs. Default is 0)
+inputs:
+#- label: ...
+#  domain: ...
+#  dtype: ...
+#  vlen: ...
+#  optional: ...
+
+outputs:
+#- label: ...
+#  domain: ...
+#  dtype: ...
+#  vlen: ...
+#  optional: ...
+
+templates:
+    imports: |-
+        from gnuradio import moku
+    make: moku.moku_controller(${moku_ip}, ${chnl_freq}, ${chnl_bw}, ${duration}, ${dest_ip}, ${dest_port}, ${stream_id}, ${max_samples})
+    callbacks:
+    - set_chnl_freq(${chnl_freq})
+
+documentation: |-
+    This block controls a Moku device to generate a tone at a specified frequency and bandwidth.
+
+#  'file_format' specifies the version of the GRC yml format used in the file
+#  and should usually not be changed.
+file_format: 1
